@@ -1,0 +1,38 @@
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 24px;
+  background: #1e2a5a;
+  color: white;
+}
+
+h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+nav a:hover {
+  background: #33427f;
+}
+
+/* le lien de la page ouverte */
+nav a.active {
+  background: #ffd166;
+  color: #1e2a5a;
+  font-weight: bold;
+}
