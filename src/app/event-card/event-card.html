@@ -1,1 +1,23 @@
-<p>event-card works!</p>
+<article class="card" [class.favorite]="isFavorite()">
+  <img [src]="event().imageUrl" [alt]="event().title" />
+
+  <div class="content">
+    <span class="category">{{ event().category | uppercase }}</span>
+    <h2>{{ event().title }}</h2>
+    <p>{{ event().date | date: 'd MMMM yyyy' }}</p>
+
+    @if (event().price === 0) {
+      <p class="price">Gratuit</p>
+    } @else {
+      <p class="price">{{ event().price | currency: 'TND' : 'code' : '1.0-0' }}</p>
+    }
+
+    <button (click)="onToggle()">
+      @if (isFavorite()) {
+        ★ Retirer des favoris
+      } @else {
+        ☆ Ajouter aux favoris
+      }
+    </button>
+  </div>
+</article>

@@ -1,1 +1,14 @@
-<p>event-list works!</p>
+<h2>Nos événements</h2>
+<p>Favoris : {{ favoritesCount() }}</p>
+
+<div class="grid">
+  @for (event of events(); track event.id) {
+    <app-event-card
+      [event]="event"
+      [isFavorite]="favorites().includes(event.id)"
+      (toggleFavorite)="onToggleFavorite($event)"
+    />
+  } @empty {
+    <p>Aucun événement disponible</p>
+  }
+</div>

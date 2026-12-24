@@ -1,0 +1,58 @@
+.card {
+  background: white;
+  border: 2px solid #dde3f2;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.card.favorite {
+  border-color: #e0a100;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.content {
+  padding: 16px;
+}
+
+.category {
+  font-size: 13px;
+  font-weight: bold;
+  color: #4a5a99;
+}
+
+h2 {
+  font-size: 19px;
+  margin: 6px 0;
+}
+
+p {
+  margin: 6px 0;
+}
+
+.price {
+  font-weight: bold;
+}
+
+button {
+  width: 100%;
+  margin-top: 8px;
+  padding: 11px;
+  border: 1px solid #1e2a5a;
+  border-radius: 8px;
+  background: white;
+  color: #1e2a5a;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.favorite button {
+  background: #ffd166;
+}
