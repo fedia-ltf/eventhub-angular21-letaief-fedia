@@ -25,3 +25,17 @@
   background: #1e2a5a;
   color: white;
 }
+
+/* tablette */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* téléphone */
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
