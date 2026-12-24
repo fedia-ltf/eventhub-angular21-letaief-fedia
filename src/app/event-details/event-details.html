@@ -1,1 +1,23 @@
-<p>event-details works!</p>
+@if (event(); as e) {
+  <article>
+    <img [src]="e.imageUrl" [alt]="e.title" />
+    <h2>{{ e.title }}</h2>
+    <p><strong>Catégorie :</strong> {{ e.category }}</p>
+    <p><strong>Date :</strong> {{ e.date | date: 'd MMMM yyyy' }}</p>
+    <p><strong>Lieu :</strong> {{ e.place }}</p>
+    <p>
+      <strong>Prix :</strong>
+      @if (e.price === 0) {
+        Gratuit
+      } @else {
+        {{ e.price | currency: 'TND' : 'code' : '1.0-0' }}
+      }
+    </p>
+    <p>{{ e.description }}</p>
+  </article>
+} @else {
+  <h2>Événement introuvable</h2>
+  <p>Aucun événement ne correspond à cet identifiant.</p>
+}
+
+<a class="back" routerLink="/events">← Retour à la liste</a>
