@@ -11,9 +11,23 @@ import { Favorites } from '../favorites';
   styleUrl: './event-list.css',
 })
 export class EventList {
+  categories = ['Tous', 'Atelier', 'Conférence', 'Sport', 'Rencontre', 'Favoris'];
   events = signal<EventItem[]>(EVENTS);
+  selectedCategory = signal('Tous');
   favorites = inject(Favorites).ids;
   favoritesCount = computed(() => this.favorites().length);
+
+  // les événements à afficher selon le filtre
+  filteredEvents = computed(() => {
+    const category = this.selectedCategory();
+    if (category === 'Tous') {
+      return this.events();
+    }
+    if (category === 'Favoris') {
+      return this.events().filter((e) => this.favorites().includes(e.id));
+    }
+    return this.events().filter((e) => e.category === category);
+  });
 
   onToggleFavorite(id: number) {
     if (this.favorites().includes(id)) {

@@ -1,8 +1,19 @@
 <h2>Nos événements</h2>
 <p>Favoris : {{ favoritesCount() }}</p>
 
+<div class="filters">
+  @for (category of categories; track category) {
+    <button
+      [class.active]="selectedCategory() === category"
+      (click)="selectedCategory.set(category)"
+    >
+      {{ category }}
+    </button>
+  }
+</div>
+
 <div class="grid">
-  @for (event of events(); track event.id) {
+  @for (event of filteredEvents(); track event.id) {
     <app-event-card
       [event]="event"
       [isFavorite]="favorites().includes(event.id)"

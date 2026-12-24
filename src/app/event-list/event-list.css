@@ -3,3 +3,25 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 20px;
+}
+
+.filters button {
+  padding: 10px 16px;
+  border: 1px solid #1e2a5a;
+  border-radius: 20px;
+  background: white;
+  color: #1e2a5a;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.filters button.active {
+  background: #1e2a5a;
+  color: white;
+}
