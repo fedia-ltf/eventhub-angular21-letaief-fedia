@@ -1,59 +1,74 @@
-# EventhubFediaLetaief
+# EventHub
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.34.
+Mini-projet Angular 21. Fedia Letaief, 4DAS_i4 (ESPRIT).
 
-## Development server
+EventHub présente les événements d'une association étudiante. On peut voir la liste, filtrer par catégorie, ouvrir les détails d'un événement et garder ses favoris. Il n'y a pas d'API : les données sont dans le code TypeScript.
 
-To start a local development server, run:
+## Versions utilisées
+
+- Angular 21.2
+- Angular CLI 21.2
+- TypeScript 5.9
+- Node.js 22
+
+## Installation et lancement
 
 ```bash
+git clone https://github.com/fedia-ltf/eventhub-angular21-letaief-fedia.git
+cd eventhub-angular21-letaief-fedia
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Puis ouvrir http://localhost:4200
 
-## Code scaffolding
+## Composants
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| Composant | Rôle |
+| --- | --- |
+| `App` | Composant racine. Il affiche le `Header` et la page choisie avec `<router-outlet>`. |
+| `Header` | Affiche le titre et le menu. Le lien de la page ouverte est mis en évidence. |
+| `EventList` | Le parent. Il garde la liste, la catégorie choisie et met à jour les favoris. |
+| `EventCard` | L'enfant. Il reçoit un événement avec `input()` et prévient le parent avec `output()` quand on clique sur les favoris. |
+| `EventDetails` | Lit l'id dans l'adresse et affiche l'événement, ou un message s'il n'existe pas. |
+| `About` | Présente l'application. Elle est chargée seulement quand on l'ouvre. |
+| `NotFound` | S'affiche quand l'adresse n'existe pas. |
 
-```bash
-ng generate component component-name
-```
+Autres fichiers :
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- `event-item.ts` : la forme d'un événement (interface)
+- `events-data.ts` : les 6 événements, dans un fichier à part car `EventList` et `EventDetails` en ont besoin
+- `favorites.ts` : un petit service qui garde les favoris quand on change de page
 
-```bash
-ng generate --help
-```
+## Routes
 
-## Building
+| Adresse | Page |
+| --- | --- |
+| `/` | redirigée vers `/events` |
+| `/events` | liste des événements |
+| `/events/:id` | détails d'un événement |
+| `/about` | présentation, en lazy loading avec `loadComponent()` |
+| `**` | page introuvable |
 
-To build the project run:
+## Fonctionnalités réalisées
 
-```bash
-ng build
-```
+- Liste avec `@for`, et message avec `@empty` si elle est vide
+- Pipes `date`, `currency` et `uppercase`
+- Ajout et retrait des favoris, avec un compteur
+- Filtre par catégorie, et filtre « Favoris »
+- Lien actif dans le menu
+- Affichage adapté à l'ordinateur et au téléphone
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Captures d'écran
 
-## Running unit tests
+### Liste des événements
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+![Liste des événements](captures/liste.png)
 
-```bash
-ng test
-```
+### Détails d'un événement
 
-## Running end-to-end tests
+![Détails d'un événement](captures/details.png)
 
-For end-to-end (e2e) testing, run:
+### Sur téléphone
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+![Affichage sur téléphone](captures/telephone.png)
