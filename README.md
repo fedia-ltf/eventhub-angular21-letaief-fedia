@@ -1,15 +1,15 @@
 # EventHub
 
-Mini-projet Angular 21. Fedia Letaief, 4DAS_i4 (ESPRIT).
+Mini-projet Angular 21 - Fedia Letaief - 4DAS_i4 (ESPRIT)
 
-EventHub présente les événements d'une association étudiante. On peut voir la liste, filtrer par catégorie, ouvrir les détails d'un événement et garder ses favoris. Il n'y a pas d'API : les données sont dans le code TypeScript.
+EventHub est une petite application qui affiche les événements d'une association étudiante. On peut voir la liste, choisir une catégorie, ouvrir les détails et ajouter des favoris. Il n'y a pas d'API, les données sont dans le code.
 
 ## Versions utilisées
 
 - Angular 21.2
 - Angular CLI 21.2
 - TypeScript 5.9
-- Node.js 22
+- Node.js 22 ou plus récent
 
 ## Installation et lancement
 
@@ -22,53 +22,41 @@ ng serve
 
 Puis ouvrir http://localhost:4200
 
-## Composants
+## Les composants
 
-| Composant | Rôle |
-| --- | --- |
-| `App` | Composant racine. Il affiche le `Header` et la page choisie avec `<router-outlet>`. |
-| `Header` | Affiche le titre et le menu. Le lien de la page ouverte est mis en évidence. |
-| `EventList` | Le parent. Il garde la liste, la catégorie choisie et met à jour les favoris. |
-| `EventCard` | L'enfant. Il reçoit un événement avec `input()` et prévient le parent avec `output()` quand on clique sur les favoris. |
-| `EventDetails` | Lit l'id dans l'adresse et affiche l'événement, ou un message s'il n'existe pas. |
-| `About` | Présente l'application. Elle est chargée seulement quand on l'ouvre. |
-| `NotFound` | S'affiche quand l'adresse n'existe pas. |
+- **App** : le composant racine. Il affiche le menu et la page demandée.
+- **Header** : le titre et le menu.
+- **EventList** (parent) : affiche la liste, le filtre et le nombre de favoris.
+- **EventCard** (enfant) : affiche un événement. Il prévient le parent quand on clique sur le bouton favoris.
+- **EventDetails** : lit l'id dans l'adresse et affiche l'événement.
+- **About** : présente l'application. Elle est chargée seulement quand on l'ouvre.
+- **NotFound** : s'affiche si l'adresse n'existe pas.
 
-Autres fichiers :
+## Les autres fichiers
 
-- `event-item.ts` : la forme d'un événement (interface)
-- `events-data.ts` : les 6 événements, dans un fichier à part car `EventList` et `EventDetails` en ont besoin
-- `favorites.ts` : un petit service qui garde les favoris quand on change de page
+- `event-item.ts` : la forme d'un événement
+- `events-data.ts` : les 6 événements
+- `favorites.ts` : garde les favoris quand on change de page
 
-## Routes
+## Ce qui est fait
 
-| Adresse | Page |
-| --- | --- |
-| `/` | redirigée vers `/events` |
-| `/events` | liste des événements |
-| `/events/:id` | détails d'un événement |
-| `/about` | présentation, en lazy loading avec `loadComponent()` |
-| `**` | page introuvable |
-
-## Fonctionnalités réalisées
-
-- Liste avec `@for`, et message avec `@empty` si elle est vide
-- Pipes `date`, `currency` et `uppercase`
-- Ajout et retrait des favoris, avec un compteur
-- Filtre par catégorie, et filtre « Favoris »
-- Lien actif dans le menu
-- Affichage adapté à l'ordinateur et au téléphone
+- Liste des événements, avec un message si elle est vide
+- Filtre par catégorie
+- Ajouter et retirer des favoris, avec un compteur
+- Page de détails, avec un message si l'id n'existe pas
+- Page À propos en lazy loading
+- Affichage sur ordinateur et sur téléphone
 
 ## Captures d'écran
 
-### Liste des événements
+La liste :
 
-![Liste des événements](captures/liste.png)
+![La liste](captures/liste.png)
 
-### Détails d'un événement
+Les détails :
 
-![Détails d'un événement](captures/details.png)
+![Les détails](captures/details.png)
 
-### Sur téléphone
+Sur téléphone :
 
-![Affichage sur téléphone](captures/telephone.png)
+![Sur téléphone](captures/telephone.png)
